@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spaces UI Clone with 3D Cards</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  body {
+    padding: 0;
+    margin: 0;
+    background-color: #0f0f1a;
+    font-family: 'Inter', sans-serif;
+    color: #ddd;
+    margin-bottom: 80px;
+  }
+  .container {
+    max-width: 100%;
+    margin: 0 ;
+    
+  }
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(45deg, #ff0080, #7928ca, #ff0080);
+    border-radius: 6px;
+  }
+  header h1 {
+    font-weight: 700;
+    font-size: 24px;
+    color: white;
+    margin: 0;
+  }
+  header .subtitle {
+    margin-left: 8px;
+    color: #888;
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  /* Buttons */
+  .btn {
+    border-radius: 24px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: #4f46e5;
+    color: white;
+  }
+  .btn-pro {
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    color: white;
+  }
+  .btn-info {
+    background: transparent;
+    color: #bbb;
+    border: 1px solid #444;
+    font-weight: 500;
+  }
+  .header-buttons {
+    margin-left: au to;
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Search bar */
+ .search-bar {
+  margin: 20px 0 8px 0;
+  position: relative;
+  display: flex;
+  justify-content: center; /* يجعلها في المنتصف */
+}
+
+.search-bar input {
+  width: 85%; /* عرض أصغر من 100% */
+  background-color: #222232;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: #ccc;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  right: calc(5% + 14px); /* يحافظ على الأيقونة بمحاذاة الحقل */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 20px;
+}
+
+  /* Horizontal scrollable sidebar list */
+  .sidebar-horizontal {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #4f46e5 transparent;
+  }
+  .sidebar-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 1px 1px;
+    color: #ccc;
+    cursor: pointer;
+    min-width: 80px;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .sidebar-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .sidebar-title {
+    font-weight: 600;
+    font-size: 12px;
+    color:#A9ADB6;
+    white-space: nowrap;
+  }
+.divider {
+  border: none;
+  top:0;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #161C2C;
+  width: 100%;
+}
+
+/* Cards container with perspective for 3D */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  perspective: 1000px; /* مهم جدا للعمق الثلاثي الأبعاد */
+}
+
+/* Card base */
+.card {
+  border-radius: 16px;
+  height: 150px;
+  padding: 16px;
+  color: white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+  background-color: #333; /* fallback */
+  
+  /* 3D effect */
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center center;
+}
+
+/* Hover effect لتحريك البطاقة بثلاثية الأبعاد */
+.card:hover {
+  transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.8);
+  cursor: pointer;
+}
+
+/* Cards with background images */
+.card-purple {
+  background-image: url('/ديكورات-محل-ملابس-2023.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.card-red {
+  background-image: url('/محلات-ملابس-في-جدة-780x470.webp');
+  background-size: cover;
+  background-position: center;
+}
+.card-blue {
+  background-image: url('/téléchargement (2).jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Make card content above overlay */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.card-header .badge {
+  background: rgba(255 255 255 / 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.card-header .mcp {
+  background: #4338ca;
+  padding: 2px 6px;
+  border-radius: 12px;
+  margin-left: 8px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 18px;
+  margin: 10px 0 6px;
+}
+
+.card-desc {
+  font-weight: 400;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.card-footer {
+  margin-top: 120px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.85;
+  bottom: 0;
+}
+.card-footer .heart {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Heart icon */
+svg.heart-icon {
+  width: 18px;
+  height: 18px;
+  fill: white;
+  filter: drop-shadow(0 0 1px rgba(0,0,0,0.4));
+}
+
+/* Sorting/filter */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.controls select {
+  flex-grow: 1;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #222232;
+  color: #ddd;
+  font-size: 14px;
+  outline: none;
+}
+
+.controls button {
+  background: #0f0f1a;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Bottom fixed bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  background-color: #0f0f1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 2px solid #0f0f1a;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.7);
+  z-index: 1000;
+}
+.bottom-bar-item {
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+  color: #bbb;
+  font-size: 12px;
+  user-select: none;
+}
+.bottom-bar-item:hover {
+  color: #0f0f1a;
+}
+.bottom-bar-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo"></div>
+    <h1>Spaces</h1>
+    <div class="subtitle">Medjez el bab</div>
+    <div class="header-buttons">
+      <button class="btn btn-primary">+ New Space</button>
+      <button class="btn btn-pro">✨ Get PRO</button>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Ask anything you want to do with AI" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- Horizontal scrollable sidebar -->
+  <div class="sidebar-horizontal" tabindex="0">
+    <div class="sidebar-item">
+      <div class="sidebar-icon">🍔</div>
+      <div class="sidebar-title">Fast food</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">👗</div>
+      <div class="sidebar-title">Vêtements</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">📱</div>
+      <div class="sidebar-title">Électroniques</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">📝</div>
+      <div class="sidebar-title">Text Editors</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">📊</div>
+      <div class="sidebar-title">Data Analytics</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">🌐</div>
+      <div class="sidebar-title">Web Apps</div>
+    </div>
+    <div class="sidebar-item">
+      <div class="sidebar-icon">⚙️</div>
+      <div class="sidebar-title">Settings</div>
+    </div>
+  </div>
+  </div>
+  <hr class="divider" />
+  <div class="controls">
+    <button>🔥 Spaces of the week</button>
+    <select>
+      <option>Offer</option>
+      <option>Date</option>
+      <option>Popularity</option>
+    </select>
+  </div>
+
+  <div class="cards">
+    <div class="card card-purple">
+      <div class="card-header">
+        <span>Running on <strong>ZERO</strong></span>
+        <span class="badge">257 ❤️</span>
+      </div>
+      <div class="card-footer">
+        <span>Wan-AI</span>
+        <span>about 3 hours ago</span>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <div class="card-header">
+        <span>Running on <strong>ZERO</strong></span>
+        <span class="badge">236 ❤️</span>
+      </div>
+      <div class="card-footer">
+        <span>black-forest-labs</span>
+        <span>8 days ago</span>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <span>Running</span>
+        <span class="badge">173 ❤️</span>
+      </div>
+      <div class="card-footer">
+        <span>author</span>
+        <span>2 days ago</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom fixed bar -->
+<div class="bottom-bar">
+  <div class="bottom-bar-item">
+    <span class="bottom-bar-icon">🏠</span>
+    <span>Home</span>
+  </div>
+  <div class="bottom-bar-item">
+    <span class="bottom-bar-icon">🧑‍⚕️</span>
+    <span>Medicine</span>
+  </div>
+  <div class="bottom-bar-item">
+    <span class="bottom-bar-icon">👷</span>
+    <span>Artisan</span>
+  </div>
+  <div class="bottom-bar-item">
+    <span class="bottom-bar-icon">❤️</span>
+    <span>Favorites</span>
+  </div>
+  <div class="bottom-bar-item">
+    <span class="bottom-bar-icon">⚙️</span>
+    <span>Settings</span>
+  </div>
+</div>
+
+</body>
+</html>
